@@ -1,4 +1,4 @@
 interface:
   display_name: "动态表情包 GIF"
-  short_description: "文字先选九个场景之一，参考图直接制作动作表，保留原字并合成循环 GIF"
-  default_prompt: "用 $gif-sticker 制作动态表情包。纯文字先给我九格选场景，有角色参考图直接做动作。"
+  short_description: "文字先选九个场景之一，参考图直接制作动作表，默认透明底，保留原字白描边"
+  default_prompt: "用 $gif-sticker 制作动态表情包。纯文字先给我九格选场景，有角色参考图直接做动作。默认透明底，保留文字白描边。"

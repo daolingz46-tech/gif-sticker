@@ -1,5 +1,7 @@
 # GIF Sticker · 动态表情包
 
+**v1.1 默认输出透明底 GIF，保留文字白描边。** 已安装旧版请用新版 ZIP 中的 gif-sticker 文件夹更新原安装，再重启 Codex。
+
 上传角色图，或只说一句想法。Codex 负责构思和生成，Node.js 与 FFmpeg 在本地选格、剪辑、固定字幕和检查成片。没有 npm 依赖。仓库不含账号、密钥或用户图片。
 
 ## 在新对话安装
@@ -33,10 +35,20 @@ node skills/gif-sticker/scripts/gif.cjs pick scenes.png 5 chosen.png
 node skills/gif-sticker/scripts/gif.cjs render poses.png skills/gif-sticker/plan.json result.gif
 ~~~
 
-pick 和 render 分别需要场景图和动作表，均按行编号 1–9。默认计划为 448×448、2 秒、40 帧，包含重复停留帧。把 [计划](skills/gif-sticker/plan.json) 复制到素材目录再编辑。字幕、裁切、透明色和节拍参数见 [操作指南](skills/gif-sticker/SKILL.md)。字幕按静态横条添加，程序不会自动定位文字。检查每一帧字幕稳定后，仍要目视核对文字内容。
+pick 和 render 分别需要场景图和动作表，均按行编号 1–9。默认计划为 448×448、2 秒、40 帧，包含重复停留帧。把 [计划](skills/gif-sticker/plan.json) 复制到素材目录再编辑。字幕、裁切、透明色和节拍参数见 [操作指南](skills/gif-sticker/SKILL.md)。字幕按静态横条添加，程序不会自动定位文字。默认自动去白底，保留封闭白色细节。原有透明字层可用 title.keepAlpha 直接保留。白底图用字形重建白描边，宽度由 title.stroke 控制。仅在需要实底时设 "transparent":false。检查每一帧字幕稳定后，仍要目视核对文字内容。
 
 ## 新会话验收
 
 1. 空白对话输入上面的水獭示例，应停在九场景选择。回复“选 5”才生成动作表。
 2. 另开对话上传角色图要求保字，检查是否直接制作，字幕没有变形或漏字。
 3. 无生图工具时提供现成动作表，检查本地合成能独立完成。
+
+## 已有白底 GIF 转透明
+
+告诉 Codex “用 $gif-sticker 把这个白底 GIF 转透明，保留原字白边”。无需重新生图。手动运行时在 convert.json 填入固定字幕条起始行，例如 {"title":{"y":346,"stroke":8}}，无字用 {}。
+
+~~~sh
+node skills/gif-sticker/scripts/gif.cjs convert white.gif convert.json clear.gif
+~~~
+
+适用纯白背景和固定底部字幕。按 20 fps 重采样。GIF 只有全透明与不透明两种状态。对浅色字、与背景相连的白色角色，优先使用分离的透明素材。详见操作指南 D、E 节。
